@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Sheshipal Reddy — Data Analyst & ML Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#09090f;--bg-2:#0f0f1a;--bg-3:#141422;--surface:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.08);--text:#f0eeff;--text-muted:rgba(240,238,255,0.48);--text-dim:rgba(240,238,255,0.25);--p1:#7c5cfc;--p2:#4f8ef7;--p3:#a78bfa;--grad:linear-gradient(135deg,#7c5cfc 0%,#4f8ef7 100%);--grad-soft:linear-gradient(135deg,rgba(124,92,252,0.15) 0%,rgba(79,142,247,0.15) 100%);--grad-text:linear-gradient(135deg,#b39dff 0%,#7ec8ff 100%);--radius:16px;--nav-h:68px;--transition:0.4s cubic-bezier(0.16,1,0.3,1);}
+    [data-theme="light"]{--bg:#f8f7ff;--bg-2:#f0eeff;--bg-3:#e8e4ff;--surface:rgba(124,92,252,0.06);--border:rgba(124,92,252,0.14);--text:#1a1530;--text-muted:rgba(26,21,48,0.55);--text-dim:rgba(26,21,48,0.28);--grad-text:linear-gradient(135deg,#5b3fd4 0%,#2563eb 100%);}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;transition:background var(--transition),color var(--transition);}
+    ::selection{background:rgba(124,92,252,0.3);}
+    a{color:inherit;text-decoration:none;}
+    ::-webkit-scrollbar{width:5px;}
+    ::-webkit-scrollbar-track{background:var(--bg);}
+    ::-webkit-scrollbar-thumb{background:var(--p1);border-radius:99px;}
+    body::before{content:'';position:fixed;inset:0;z-index:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;opacity:.6;}
+    .glow-blob{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0;animation:blobDrift 14s ease-in-out infinite alternate;}
+    .glow-blob-1{width:500px;height:500px;background:radial-gradient(circle,rgba(124,92,252,.18) 0%,transparent 70%);top:-100px;left:-100px;}
+    .glow-blob-2{width:400px;height:400px;background:radial-gradient(circle,rgba(79,142,247,.14) 0%,transparent 70%);bottom:10%;right:-80px;animation-delay:-7s;}
+    @keyframes blobDrift{from{transform:translate(0,0) scale(1);}to{transform:translate(40px,60px) scale(1.08);}}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,60px);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);background:rgba(9,9,15,.7);border-bottom:1px solid var(--border);transition:background var(--transition);}
+    [data-theme="light"] nav{background:rgba(248,247,255,.82);}
+    .nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .nav-links{display:flex;align-items:center;gap:36px;list-style:none;}
+    .nav-links a{font-size:.85rem;font-weight:500;color:var(--text-muted);letter-spacing:.02em;position:relative;transition:color .25s;}
+    .nav-links a::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:1.5px;background:var(--grad);transition:width .3s ease;border-radius:99px;}
+    .nav-links a:hover{color:var(--text);}
+    .nav-links a:hover::after{width:100%;}
+    .nav-right{display:flex;align-items:center;gap:14px;}
+    .theme-toggle{width:44px;height:24px;background:var(--surface);border:1px solid var(--border);border-radius:99px;cursor:pointer;position:relative;transition:background .3s;}
+    .theme-toggle::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;background:var(--grad);border-radius:50%;transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+    [data-theme="light"] .theme-toggle::after{transform:translateX(20px);}
+    .nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+    .nav-hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:99px;transition:transform .3s,opacity .3s;}
+    section{position:relative;z-index:1;padding:clamp(80px,10vw,130px) clamp(20px,8vw,120px);max-width:1200px;margin:0 auto;}
+    .section-label{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--p2);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+    .section-label::before{content:'';display:block;width:24px;height:1.5px;background:var(--grad);border-radius:99px;}
+    .section-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:56px;}
+    .grad-span{background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    #hero{min-height:100vh;display:flex;align-items:center;padding-top:calc(var(--nav-h) + 40px);max-width:1200px;margin:0 auto;padding-left:clamp(20px,8vw,120px);padding-right:clamp(20px,8vw,120px);}
+    .hero-inner{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;width:100%;}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);border:1px solid var(--border);border-radius:99px;padding:6px 14px;margin-bottom:28px;background:var(--surface);backdrop-filter:blur(8px);}
+    .hero-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#22d267;box-shadow:0 0 8px #22d267;animation:pulse 2.2s ease-in-out infinite;}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.6;transform:scale(.85);}}
+    .hero-name{font-family:'Syne',sans-serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:800;letter-spacing:-.04em;line-height:1.0;margin-bottom:16px;}
+    .hero-title{font-size:clamp(1rem,2vw,1.35rem);font-weight:400;color:var(--text-muted);margin-bottom:8px;letter-spacing:.01em;min-height:2em;}
+    .hero-loc{font-size:.9rem;color:var(--text-dim);display:flex;align-items:center;gap:5px;margin-bottom:36px;}
+    .hero-about{font-size:1.05rem;color:var(--text-muted);line-height:1.75;max-width:600px;margin-bottom:48px;}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+    .btn{display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;padding:13px 28px;border-radius:99px;cursor:pointer;transition:all .25s cubic-bezier(.16,1,.3,1);border:none;overflow:hidden;}
+    .btn-primary{background:var(--grad);color:#fff;}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(124,92,252,.45);}
+    .btn-outline{background:transparent;color:var(--text-muted);border:1px solid var(--border);}
+    .btn-outline:hover{background:var(--surface);color:var(--text);border-color:rgba(124,92,252,.4);transform:translateY(-2px);}
+    .btn-sm{padding:8px 18px;font-size:.82rem;}
+    .hero-avatar-wrap{position:relative;}
+    .hero-avatar{width:clamp(200px,22vw,280px);height:clamp(200px,22vw,280px);border-radius:28px;overflow:hidden;position:relative;z-index:1;box-shadow:0 32px 80px rgba(124,92,252,.4);}
+    .hero-avatar img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;}
+    .avatar-ring{position:absolute;inset:-12px;border-radius:36px;border:1.5px solid rgba(124,92,252,.3);z-index:0;animation:ringPulse 3s ease-in-out infinite;}
+    .avatar-ring-2{position:absolute;inset:-24px;border-radius:44px;border:1px solid rgba(79,142,247,.15);z-index:0;animation:ringPulse 3s ease-in-out infinite;animation-delay:1.5s;}
+    @keyframes ringPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.02);}}
+    #skills{border-top:1px solid var(--border);}
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+    .skill-category{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:border-color .3s,transform .3s,background .3s;position:relative;overflow:hidden;}
+    .skill-category::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;}
+    .skill-category:hover::before{transform:scaleX(1);}
+    .skill-category:hover{border-color:rgba(124,92,252,.25);transform:translateY(-4px);background:rgba(124,92,252,.06);}
+    .skill-cat-name{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--p2);margin-bottom:16px;}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:8px;}
+    .skill-tag{font-size:.82rem;color:var(--text-muted);background:rgba(124,92,252,.08);border:1px solid rgba(124,92,252,.15);border-radius:6px;padding:4px 10px;transition:all .2s;}
+    .skill-tag:hover{background:rgba(124,92,252,.18);color:var(--text);}
+    #experience{border-top:1px solid var(--border);}
+    .exp-timeline{position:relative;display:flex;flex-direction:column;}
+    .exp-timeline::before{content:'';position:absolute;left:20px;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,var(--p1),var(--p2),transparent);}
+    .exp-item{display:grid;grid-template-columns:56px 1fr;gap:0 28px;padding-bottom:48px;}
+    .exp-item:last-child{padding-bottom:0;}
+    .exp-dot{width:41px;height:41px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 6px rgba(124,92,252,.12);position:relative;z-index:1;}
+    .exp-dot svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;}
+    .exp-content{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px 32px;transition:border-color .3s,box-shadow .3s;}
+    .exp-content:hover{border-color:rgba(124,92,252,.25);box-shadow:0 8px 40px rgba(124,92,252,.08);}
+    .exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:6px;}
+    .exp-role{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;}
+    .exp-date{font-size:.78rem;font-weight:500;color:var(--p2);background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.2);border-radius:99px;padding:3px 12px;white-space:nowrap;}
+    .exp-company{font-size:.9rem;color:var(--text-muted);margin-bottom:20px;display:flex;align-items:center;gap:6px;}
+    .exp-achievements{list-style:none;display:flex;flex-direction:column;gap:10px;}
+    .exp-achievements li{font-size:.92rem;color:var(--text-muted);padding-left:20px;position:relative;line-height:1.6;}
+    .exp-achievements li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--grad);}
+    #projects{border-top:1px solid var(--border);}
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+    .project-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:all .35s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;cursor:pointer;}
+    .project-card::after{content:'';position:absolute;inset:0;background:var(--grad-soft);opacity:0;transition:opacity .35s;pointer-events:none;}
+    .project-card:hover{transform:translateY(-6px);border-color:rgba(124,92,252,.3);box-shadow:0 20px 60px rgba(124,92,252,.12);}
+    .project-card:hover::after{opacity:1;}
+    .project-top{display:flex;align-items:center;gap:14px;position:relative;z-index:1;}
+    .project-icon{width:48px;height:48px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+    .project-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;letter-spacing:-.01em;}
+    .project-desc{font-size:.87rem;color:var(--text-muted);line-height:1.65;position:relative;z-index:1;flex:1;}
+    .project-tags{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1;}
+    .project-tag{font-size:.73rem;font-weight:500;color:var(--p3);background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2);border-radius:6px;padding:3px 9px;}
+    .project-footer{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;margin-top:4px;}
+    .project-cta{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;font-weight:600;color:var(--p3);transition:gap .2s;}
+    .project-card:hover .project-cta{gap:9px;}
+    .project-cta svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
+    .project-gh{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;color:var(--text-dim);border:1px solid var(--border);border-radius:7px;padding:5px 11px;transition:all .2s;}
+    .project-gh svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;}
+    .project-gh:hover{border-color:rgba(124,92,252,.4);color:var(--p3);}
+    #education{border-top:1px solid var(--border);}
+    .edu-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:40px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;transition:border-color .3s,box-shadow .3s;max-width:720px;}
+    .edu-card:hover{border-color:rgba(124,92,252,.3);box-shadow:0 8px 40px rgba(124,92,252,.08);}
+    .edu-icon{width:64px;height:64px;border-radius:18px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.8rem;}
+    .edu-degree{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:4px;}
+    .edu-college{font-size:.92rem;color:var(--text-muted);margin-bottom:10px;}
+    .edu-meta{display:flex;gap:12px;flex-wrap:wrap;}
+    .edu-badge{font-size:.75rem;font-weight:500;color:var(--p2);background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.2);border-radius:99px;padding:3px 12px;}
+    #contact{border-top:1px solid var(--border);text-align:center;}
+    .contact-wrapper{max-width:560px;margin:0 auto;}
+    .contact-title{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-bottom:20px;}
+    .contact-sub{font-size:1rem;color:var(--text-muted);margin-bottom:40px;}
+    .contact-links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;}
+    footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:28px clamp(20px,8vw,120px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+    .footer-copy{font-size:.82rem;color:var(--text-dim);}
+    .back-top{width:40px;height:40px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;color:var(--text-muted);}
+    .back-top svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;}
+    .back-top:hover{background:var(--grad-soft);border-color:rgba(124,92,252,.4);color:var(--p3);transform:translateY(-2px);}
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    [data-delay="1"]{transition-delay:.1s;}[data-delay="2"]{transition-delay:.2s;}[data-delay="3"]{transition-delay:.3s;}[data-delay="4"]{transition-delay:.4s;}[data-delay="5"]{transition-delay:.5s;}[data-delay="6"]{transition-delay:.6s;}
+
+    /* ===== MODAL BASE ===== */
+    .modal-overlay{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .35s ease;display:flex;align-items:center;justify-content:center;padding:20px;}
+    .modal-overlay.open{opacity:1;pointer-events:all;}
+    .modal{background:var(--bg-2);border:1px solid var(--border);border-radius:24px;max-width:820px;width:100%;max-height:90vh;overflow:hidden;transform:translateY(30px) scale(.97);transition:transform .4s cubic-bezier(.16,1,.3,1);position:relative;display:flex;flex-direction:column;}
+    .modal-overlay.open .modal{transform:translateY(0) scale(1);}
+    .modal-scroll{overflow-y:auto;flex:1;}
+    .modal-header{padding:32px 32px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-shrink:0;}
+    .modal-icon-wrap{display:flex;align-items:center;gap:16px;}
+    .modal-icon{width:56px;height:56px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
+    .modal-title{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;letter-spacing:-.02em;margin-bottom:3px;}
+    .modal-subtitle{font-size:.82rem;color:var(--text-muted);}
+    .modal-close{width:36px;height:36px;border-radius:9px;background:var(--surface);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-muted);transition:all .2s;flex-shrink:0;}
+    .modal-close:hover{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#f87171;}
+    .modal-close svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.5;}
+    .modal-body{padding:24px 32px 32px;}
+    .modal-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px;}
+    .modal-tag{font-size:.73rem;font-weight:600;letter-spacing:.04em;color:var(--p3);background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.25);border-radius:6px;padding:4px 10px;}
+    .modal-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:24px;}
+    .metric-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;transition:border-color .2s,transform .2s;}
+    .metric-card.clickable{cursor:pointer;}
+    .metric-card.clickable:hover{border-color:rgba(124,92,252,.4);transform:translateY(-2px);background:rgba(124,92,252,.06);}
+    .metric-value{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .metric-label{font-size:.72rem;color:var(--text-dim);margin-top:3px;line-height:1.3;}
+    .metric-hint{font-size:.65rem;color:var(--p3);margin-top:5px;font-weight:500;}
+    .modal-section{margin-bottom:24px;}
+    .modal-section-title{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--p2);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+    .modal-section-title::before{content:'';display:block;width:18px;height:1.5px;background:var(--grad);border-radius:99px;}
+    .modal-text{font-size:.91rem;color:var(--text-muted);line-height:1.75;}
+    .modal-steps{list-style:none;display:flex;flex-direction:column;gap:9px;}
+    .modal-steps li{font-size:.88rem;color:var(--text-muted);padding-left:20px;position:relative;line-height:1.65;}
+    .modal-steps li::before{content:'';position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:2px;background:var(--grad);}
+    .modal-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;}
+
+    /* ===== DASHBOARD PREVIEW ===== */
+    .dashboard-preview{background:rgba(10,10,24,.5);border:1px solid rgba(124,92,252,.2);border-radius:14px;padding:22px;margin-bottom:24px;}
+    [data-theme="light"] .dashboard-preview{background:rgba(124,92,252,.04);}
+    .dashboard-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+    .dashboard-title{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p3);display:flex;align-items:center;gap:7px;}
+    .db-badge{font-size:.65rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(79,142,247,.12);border:1px solid rgba(79,142,247,.25);color:var(--p2);border-radius:5px;padding:2px 8px;}
+    .db-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+    .db-kpi{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:9px;padding:12px 10px;text-align:center;}
+    [data-theme="light"] .db-kpi{background:rgba(124,92,252,.04);}
+    .db-kpi-val{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;}
+    .db-kpi-lbl{font-size:.65rem;color:var(--text-dim);margin-top:3px;line-height:1.3;}
+    .db-kpi-trend{font-size:.65rem;font-weight:600;margin-top:3px;}
+    .db-kpi-trend.up{color:#22d267;}
+    .db-kpi-trend.down{color:#f87171;}
+    .db-charts{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .db-chart-card{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:9px;padding:14px;}
+    [data-theme="light"] .db-chart-card{background:rgba(124,92,252,.03);}
+    .db-chart-title{font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin-bottom:12px;}
+    .db-bars{display:flex;flex-direction:column;gap:7px;}
+    .db-bar-row{display:flex;align-items:center;gap:8px;}
+    .db-bar-lbl{font-size:.66rem;color:var(--text-muted);width:72px;flex-shrink:0;text-align:right;}
+    .db-bar-track{flex:1;height:18px;background:rgba(124,92,252,.08);border-radius:5px;overflow:hidden;}
+    .db-bar-fill{height:100%;background:var(--grad);border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;transition:width 1s cubic-bezier(.16,1,.3,1);}
+    .db-bar-fill span{font-size:.62rem;font-weight:700;color:#fff;}
+    .db-line-chart{width:100%;height:70px;}
+    .db-line-path{fill:none;stroke:url(#lineGrad);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+    .db-line-area{opacity:.15;}
+    .db-conf-matrix{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+    .db-conf-cell{border-radius:6px;padding:8px 4px;text-align:center;}
+    .db-conf-cell .val{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;}
+    .db-conf-cell .lbl{font-size:.6rem;color:var(--text-dim);margin-top:2px;}
+    .db-conf-cell.tp{background:rgba(34,210,103,.1);border:1px solid rgba(34,210,103,.2);}
+    .db-conf-cell.tn{background:rgba(34,210,103,.1);border:1px solid rgba(34,210,103,.2);}
+    .db-conf-cell.fp{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.18);}
+    .db-conf-cell.fn{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.18);}
+
+    /* ===== USE CASE SUB-OVERLAY ===== */
+    .sub-overlay{position:absolute;inset:0;background:var(--bg-2);border-radius:24px;z-index:20;overflow-y:auto;padding:28px 32px;transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;}
+    .sub-overlay.open{transform:translateX(0);}
+    .sub-overlay-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-shrink:0;}
+    .sub-overlay-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;display:flex;align-items:center;gap:10px;}
+    .sub-overlay-back{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--text-muted);border:1px solid var(--border);border-radius:8px;padding:7px 14px;cursor:pointer;transition:all .2s;background:var(--surface);}
+    .sub-overlay-back:hover{border-color:rgba(124,92,252,.4);color:var(--p3);}
+    .sub-overlay-back svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
+    .domain-cards{display:flex;flex-direction:column;gap:16px;flex:1;}
+    .domain-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;transition:border-color .2s;}
+    .domain-card:hover{border-color:rgba(124,92,252,.3);}
+    .domain-card-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+    .domain-card-icon{width:42px;height:42px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+    .domain-card-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;}
+    .domain-card-sub{font-size:.78rem;color:var(--text-muted);}
+    .domain-text{font-size:.87rem;color:var(--text-muted);line-height:1.7;margin-bottom:14px;}
+    .domain-features{display:flex;flex-direction:column;gap:7px;}
+    .domain-feature{display:flex;align-items:flex-start;gap:9px;font-size:.84rem;color:var(--text-muted);}
+    .domain-feature::before{content:'→';color:var(--p3);flex-shrink:0;margin-top:1px;font-size:.8rem;}
+
+    @media(max-width:768px){
+      .hero-inner{grid-template-columns:1fr;text-align:center;}
+      .hero-eyebrow{justify-content:center;}
+      .hero-about{margin:0 auto 48px;}
+      .hero-cta{justify-content:center;}
+      .hero-avatar-wrap{order:-1;display:flex;justify-content:center;}
+      .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;background:var(--bg-2);flex-direction:column;gap:0;border-bottom:1px solid var(--border);padding:12px 0;}
+      .nav-links.open{display:flex;}
+      .nav-links li a{display:block;padding:13px 28px;}
+      .nav-hamburger{display:flex;}
+      .exp-item{grid-template-columns:42px 1fr;gap:0 16px;}
+      .exp-timeline::before{left:17px;}
+      .edu-card{grid-template-columns:1fr;text-align:center;}
+      .edu-icon{margin:0 auto;}
+      .edu-meta{justify-content:center;}
+      .db-kpis{grid-template-columns:repeat(2,1fr);}
+      .db-charts{grid-template-columns:1fr;}
+      .modal-header{padding:20px 20px 0;}
+      .modal-body{padding:18px 20px 24px;}
+      .sub-overlay{padding:20px;}
+    }
+  
+    /* ===== DASHBOARD ENTRY BUTTON (inside modal) ===== */
+    .db-entry-section{display:flex;align-items:center;justify-content:space-between;background:var(--grad-soft);border:1px solid rgba(124,92,252,.3);border-radius:14px;padding:20px 24px;cursor:pointer;transition:all .25s;margin-bottom:20px;position:relative;overflow:hidden;}
+    .db-entry-section::before{content:'';position:absolute;inset:0;background:var(--grad);opacity:0;transition:opacity .25s;}
+    .db-entry-section:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(124,92,252,.2);border-color:rgba(124,92,252,.5);}
+    .db-entry-section:hover::before{opacity:.04;}
+    .db-entry-left{display:flex;align-items:center;gap:14px;position:relative;z-index:1;}
+    .db-entry-icon{width:44px;height:44px;border-radius:11px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+    .db-entry-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:3px;}
+    .db-entry-sub{font-size:.78rem;color:var(--text-muted);}
+    .db-entry-arrow{width:34px;height:34px;border-radius:9px;background:rgba(124,92,252,.12);border:1px solid rgba(124,92,252,.25);display:flex;align-items:center;justify-content:center;color:var(--p3);transition:all .25s;flex-shrink:0;position:relative;z-index:1;}
+    .db-entry-arrow svg{width:16px;height:16px;}
+    .db-entry-section:hover .db-entry-arrow{background:var(--grad);border-color:transparent;color:#fff;transform:translateX(3px);}
+
+    /* ===== FULL DASHBOARD SUB-POPUP CONTENT ===== */
+    .db-full{flex:1;}
+    .db-intro{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:20px;}
+    .db-intro p{font-size:.88rem;color:var(--text-muted);line-height:1.7;}
+    .db-panel-label{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--p2);margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+    .db-panel-label::before{content:'';display:block;width:16px;height:1.5px;background:var(--grad);border-radius:99px;}
+    .db-chart-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;}
+    .db-chart-explain{font-size:.82rem;color:var(--text-muted);line-height:1.65;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+    .db-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:20px;}
+    .db-kpi{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:14px 10px;text-align:center;}
+    .db-kpi-val{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;}
+    .db-kpi-lbl{font-size:.64rem;color:var(--text-dim);margin-top:3px;line-height:1.3;}
+    .db-kpi-trend{font-size:.63rem;font-weight:600;margin-top:4px;}
+    .db-kpi-trend.up{color:#22d267;}.db-kpi-trend.down{color:#f87171;}
+    .db-bars{display:flex;flex-direction:column;gap:8px;}
+    .db-bar-row{display:flex;align-items:center;gap:8px;}
+    .db-bar-lbl{font-size:.66rem;color:var(--text-muted);width:80px;flex-shrink:0;text-align:right;}
+    .db-bar-track{flex:1;height:20px;background:rgba(124,92,252,.07);border-radius:5px;overflow:hidden;}
+    .db-bar-fill{height:100%;background:var(--grad);border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:7px;width:0%;}
+    .db-bar-fill span{font-size:.64rem;font-weight:700;color:#fff;white-space:nowrap;}
+    .db-conf-matrix{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .db-conf-cell{border-radius:8px;padding:12px 6px;text-align:center;}
+    .db-conf-cell .val{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;}
+    .db-conf-cell .lbl{font-size:.62rem;color:var(--text-dim);margin-top:3px;}
+    .db-conf-cell.tp,.db-conf-cell.tn{background:rgba(34,210,103,.08);border:1px solid rgba(34,210,103,.18);}
+    .db-conf-cell.fp,.db-conf-cell.fn{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.16);}
+    @media(max-width:480px){.db-kpis{grid-template-columns:repeat(2,1fr);}}
+
+  </style>
+</head>
+<body>
+<div class="glow-blob glow-blob-1" aria-hidden="true"></div>
+<div class="glow-blob glow-blob-2" aria-hidden="true"></div>
+
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">SSR</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+    <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow reveal" data-delay="1"><span class="dot"></span> Open to opportunities</div>
+      <h1 class="hero-name reveal" data-delay="2">Sheshipal<br><span class="grad-span">Reddy</span></h1>
+      <p class="hero-title reveal" data-delay="3" id="typingTitle">Data Analyst · Business Analyst · Data Scientist</p>
+      <p class="hero-loc reveal" data-delay="3">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Hyderabad, Telangana, India
+      </p>
+      <p class="hero-about reveal" data-delay="4">B.Tech CS (AI/ML) graduate &amp; Data Analyst with 1+ years of experience across the full data pipeline — from raw messy datasets to predictive models and dashboards that drive real decisions. I work in Python, SQL, and machine learning, spanning both analytical and operational dimensions.</p>
+      <div class="hero-cta reveal" data-delay="5">
+        <a href="https://mail.google.com/mail/?view=cm&to=samalasheshipalreddy1234@gmail.com&su=Hello%20Sheshipal%20%E2%80%94%20Let%27s%20Connect&body=Hi%20Sheshipal%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect.%0A%0A" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Send Email via Gmail
+        </a>
+        <a href="#projects" class="btn btn-outline">View my work</a>
+      </div>
+    </div>
+    <div class="hero-avatar-wrap reveal" data-delay="2">
+      <div class="avatar-ring-2"></div>
+      <div class="avatar-ring"></div>
+      <div class="hero-avatar">
+        <img src="data:image/jpeg;base64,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" alt="Sheshipal Reddy"/>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label reveal">Expertise</div>
+  <h2 class="section-title reveal" data-delay="1">Technical <span class="grad-span">Skills</span></h2>
+  <div class="skills-grid">
+    <div class="skill-category reveal" data-delay="1"><div class="skill-cat-name">Languages</div><div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">MySQL</span></div></div>
+    <div class="skill-category reveal" data-delay="2"><div class="skill-cat-name">Libraries</div><div class="skill-tags"><span class="skill-tag">Pandas</span><span class="skill-tag">NumPy</span><span class="skill-tag">Scikit-learn</span><span class="skill-tag">Matplotlib</span><span class="skill-tag">Seaborn</span></div></div>
+    <div class="skill-category reveal" data-delay="3"><div class="skill-cat-name">Machine Learning</div><div class="skill-tags"><span class="skill-tag">Supervised Learning</span><span class="skill-tag">Unsupervised Learning</span><span class="skill-tag">NLP</span><span class="skill-tag">Deep Learning</span><span class="skill-tag">Random Forests</span><span class="skill-tag">SVM</span><span class="skill-tag">K-Means</span></div></div>
+    <div class="skill-category reveal" data-delay="4"><div class="skill-cat-name">Visualization & BI</div><div class="skill-tags"><span class="skill-tag">Power BI</span><span class="skill-tag">Matplotlib</span><span class="skill-tag">Seaborn</span></div></div>
+    <div class="skill-category reveal" data-delay="5"><div class="skill-cat-name">Tools & Platforms</div><div class="skill-tags"><span class="skill-tag">Jupyter Notebook</span><span class="skill-tag">Google Colab</span><span class="skill-tag">Excel</span><span class="skill-tag">ServiceNow</span><span class="skill-tag">Git</span></div></div>
+    <div class="skill-category reveal" data-delay="6"><div class="skill-cat-name">Domain Knowledge</div><div class="skill-tags"><span class="skill-tag">EDA</span><span class="skill-tag">Feature Engineering</span><span class="skill-tag">Hyperparameter Tuning</span><span class="skill-tag">Time Series</span><span class="skill-tag">Incident Management</span></div></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label reveal">Career</div>
+  <h2 class="section-title reveal" data-delay="1">Work <span class="grad-span">Experience</span></h2>
+  <div class="exp-timeline">
+    <div class="exp-item reveal">
+      <div><div class="exp-dot"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div></div>
+      <div class="exp-content">
+        <div class="exp-header"><span class="exp-role">Technical Analyst</span><span class="exp-date">Mar 2025 – Present</span></div>
+        <div class="exp-company"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> KWE | Kintetsu Global I.T., Inc · Hyderabad</div>
+        <ul class="exp-achievements">
+          <li>Pulls and analyzes operational data from enterprise databases; writes daily and ad-hoc SQL queries to keep operational teams and stakeholders supplied with accurate data.</li>
+          <li>Filters, validates, and transforms large datasets to catch inconsistencies; maintains database records and integrity checks so systems stay reliable.</li>
+          <li>Manages technical incidents through ServiceNow, monitors application environments and keeps resolution times within SLAs.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item reveal" data-delay="2">
+      <div><div class="exp-dot"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div></div>
+      <div class="exp-content">
+        <div class="exp-header"><span class="exp-role">Data Science Intern</span><span class="exp-date">Aug 2024 – Mar 2025</span></div>
+        <div class="exp-company"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> InfozIT Solutions · Hyderabad</div>
+        <ul class="exp-achievements">
+          <li>Built and tuned classification &amp; regression models through feature engineering and hyperparameter search, achieving a <strong style="color:var(--p3)">15% accuracy improvement</strong>.</li>
+          <li>Developed deep learning models for air pollution forecasting and CKD prediction, delivering <strong style="color:var(--p3)">20% improvement</strong> over prior approaches using NLP on unstructured medical and environmental data.</li>
+          <li>Built Power BI dashboards to surface model outputs for stakeholders and communicated findings to non-technical teams to drive decisions.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label reveal">Work</div>
+  <h2 class="section-title reveal" data-delay="1">Featured <span class="grad-span">Projects</span></h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal" data-delay="1" onclick="openModal('anpr')">
+      <div class="project-top"><div class="project-icon">🚗</div><div class="project-name">Automatic Number Plate Recognition</div></div>
+      <div class="project-desc">End-to-end ANPR system detecting & reading license plates from images and live video using computer vision, ML, NLP, and deep learning. Covers traffic, parking, and surveillance domains.</div>
+      <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Deep Learning</span><span class="project-tag">NLP</span><span class="project-tag">OpenCV</span><span class="project-tag">OCR</span></div>
+      <div class="project-footer">
+        <span class="project-cta">View Analysis <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <a href="https://github.com/SheshiReddy01" target="_blank" rel="noopener" class="project-gh" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-delay="2" onclick="openModal('airpoll')">
+      <div class="project-top"><div class="project-icon">🌫️</div><div class="project-name">Air Pollution Forecasting</div></div>
+      <div class="project-desc">Deep learning pipeline for air quality prediction on 50K+ row environmental datasets. NLP-assisted signal extraction from unstructured reports achieved 20% accuracy improvement over baseline.</div>
+      <div class="project-tags"><span class="project-tag">Deep Learning</span><span class="project-tag">NLP</span><span class="project-tag">Time Series</span><span class="project-tag">Power BI</span></div>
+      <div class="project-footer">
+        <span class="project-cta">View Analysis <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <a href="https://github.com/SheshiReddy01" target="_blank" rel="noopener" class="project-gh" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-delay="3" onclick="openModal('ckd')">
+      <div class="project-top"><div class="project-icon">🩺</div><div class="project-name">Chronic Kidney Disease Prediction</div></div>
+      <div class="project-desc">Healthcare AI model for early-stage CKD detection using clinical diagnostics + NLP on medical text. 20% improvement over prior clinical approach. Power BI dashboards for clinical visibility.</div>
+      <div class="project-tags"><span class="project-tag">Deep Learning</span><span class="project-tag">NLP</span><span class="project-tag">Medical AI</span><span class="project-tag">Power BI</span></div>
+      <div class="project-footer">
+        <span class="project-cta">View Analysis <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <a href="https://github.com/SheshiReddy01" target="_blank" rel="noopener" class="project-gh" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-delay="4" onclick="openModal('attrition')">
+      <div class="project-top"><div class="project-icon">📊</div><div class="project-name">Employee Attrition Analysis</div></div>
+      <div class="project-desc">Full HR analytics pipeline on 50K+ employee records. EDA, feature engineering, multi-model comparison to identify attrition drivers. Power BI executive dashboards for management decisions.</div>
+      <div class="project-tags"><span class="project-tag">EDA</span><span class="project-tag">Scikit-learn</span><span class="project-tag">Power BI</span><span class="project-tag">Pandas</span></div>
+      <div class="project-footer">
+        <span class="project-cta">View Analysis <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <a href="https://github.com/SheshiReddy01" target="_blank" rel="noopener" class="project-gh" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-delay="5" onclick="openModal('uber')">
+      <div class="project-top"><div class="project-icon">🚕</div><div class="project-name">Uber Ride Demand Forecasting</div></div>
+      <div class="project-desc">Ride demand analysis across 28 cities using time series forecasting. Predicts demand peaks using historical ride data — helps ride-sharing companies optimize driver supply and reduce wait times.</div>
+      <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Time Series</span><span class="project-tag">ARIMA/LSTM</span><span class="project-tag">Power BI</span></div>
+      <div class="project-footer">
+        <span class="project-cta">View Analysis <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <a href="https://github.com/SheshiReddy01" target="_blank" rel="noopener" class="project-gh" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label reveal">Background</div>
+  <h2 class="section-title reveal" data-delay="1">Education</h2>
+  <div class="edu-card reveal" data-delay="2">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">B.Tech in Computer Science (AI/ML)</div>
+      <div class="edu-college">Jawaharlal Nehru Technological University Hyderabad (JNTUH)</div>
+      <div class="edu-meta"><span class="edu-badge">Computer Science</span><span class="edu-badge">Artificial Intelligence</span><span class="edu-badge">Machine Learning</span><span class="edu-badge">Hyderabad</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div class="section-label reveal" style="justify-content:center;">Let's connect</div>
+    <h2 class="contact-title reveal" data-delay="1">Ready to <span class="grad-span">work<br>together?</span></h2>
+    <p class="contact-sub reveal" data-delay="2">Whether it's a data challenge, ML problem, or collaboration — I'm always open to interesting conversations.</p>
+    <div class="contact-links reveal" data-delay="3">
+      <a href="https://mail.google.com/mail/?view=cm&to=samalasheshipalreddy1234@gmail.com&su=Hello%20Sheshipal%20%E2%80%94%20Let%27s%20Connect&body=Hi%20Sheshipal%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect.%0A%0A" target="_blank" rel="noopener" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Send Email via Gmail
+      </a>
+      <a href="https://linkedin.com/in/sheshipal-reddy-samala" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+      <a href="https://github.com/SheshiReddy01" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-copy">&copy; 2025 <span class="grad-span">Samala Sheshipal Reddy</span>. Crafted with precision.</p>
+  <a href="#hero" class="back-top"><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></a>
+</footer>
+
+
+<!-- ===================== MODALS ===================== -->
+<!-- 
+  STRUCTURE PER PROJECT:
+  View Analysis click → Main Modal (Overview + Pipeline + Results + Outcomes)
+                      ↓ "Dashboard Analysis" section at bottom
+                      → Dashboard Sub-popup (Power BI layout + full analysis)
+  ANPR also has: "Use Case Domains" metric card → Use Case Sub-popup
+-->
+
+<svg width="0" height="0" style="position:absolute;pointer-events:none;">
+  <defs>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#7c5cfc"/><stop offset="100%" style="stop-color:#4f8ef7"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 1 — ANPR
+═══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-anpr" onclick="overlayClose(event,'anpr')">
+  <div class="modal">
+
+    <!-- SUB-POPUP A: Use Case Domains -->
+    <div class="sub-overlay" id="sub-anpr-uc">
+      <div class="sub-overlay-header">
+        <button class="sub-overlay-back" onclick="closeSub('anpr-uc')">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Back
+        </button>
+        <div class="sub-overlay-title">🚗 ANPR — 3 Use Case Domains</div>
+        <div style="width:64px"></div>
+      </div>
+      <div class="domain-cards">
+        <div class="domain-card">
+          <div class="domain-card-header"><div class="domain-card-icon">🚦</div>
+            <div><div class="domain-card-name">Traffic Management</div><div class="domain-card-sub">Smart city infrastructure</div></div></div>
+          <p class="domain-text">Integrates ANPR into city-wide traffic control to monitor vehicle movement, enforce speed limits, and identify stolen vehicles in real time — working alongside CCTV at intersections, highways, and entry/exit points.</p>
+          <div class="domain-features">
+            <div class="domain-feature">Automated speed violation detection — captures plate + timestamp for fine issuance without any manual step.</div>
+            <div class="domain-feature">Congestion pattern analysis — logs vehicle flow hourly/daily to identify bottlenecks and optimize signal timing.</div>
+            <div class="domain-feature">Toll booth automation — matches plates to registered accounts for seamless FASTag-style collection at full highway speed.</div>
+            <div class="domain-feature">Stolen/wanted vehicle alerts — cross-references plates against law enforcement databases in under 200ms.</div>
+          </div>
+        </div>
+        <div class="domain-card">
+          <div class="domain-card-header"><div class="domain-card-icon">🅿️</div>
+            <div><div class="domain-card-name">Parking Systems</div><div class="domain-card-sub">Automated access & billing</div></div></div>
+          <p class="domain-text">Replaces physical tickets and manual staff with a fully automated entry/exit system. The system reads plates on arrival, logs duration, calculates charges, and releases barriers — zero human involvement for routine operations.</p>
+          <div class="domain-features">
+            <div class="domain-feature">Barrier-free entry for registered vehicles — pre-approved plates lift barriers automatically with no stop required.</div>
+            <div class="domain-feature">Dynamic fee calculation — tracks exact entry/exit time per plate and charges accordingly with digital receipts.</div>
+            <div class="domain-feature">Occupancy tracking — real-time dashboard of available vs. occupied slots per floor/zone.</div>
+            <div class="domain-feature">Overstay &amp; violation detection — flags unauthorized stays beyond paid duration for enforcement action.</div>
+          </div>
+        </div>
+        <div class="domain-card">
+          <div class="domain-card-header"><div class="domain-card-icon">📹</div>
+            <div><div class="domain-card-name">Surveillance & Security</div><div class="domain-card-sub">Law enforcement & border control</div></div></div>
+          <p class="domain-text">Powers high-stakes security operations from border checkpoints to event venue perimeters. Processes feeds from multiple cameras simultaneously and flags matches instantly against security databases.</p>
+          <div class="domain-features">
+            <div class="domain-feature">Multi-camera concurrent processing — handles 8–16 simultaneous video feeds without performance degradation.</div>
+            <div class="domain-feature">Border &amp; checkpoint control — integrates with national vehicle registries to flag unregistered or high-risk vehicles.</div>
+            <div class="domain-feature">Event security perimeters — verifies authorized vehicle lists for VIP access or secured facility entry.</div>
+            <div class="domain-feature">Forensic plate reconstruction — enhances blurred, partially obscured, or night-vision degraded plates via deep learning.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-POPUP B: Dashboard Analysis -->
+    <div class="sub-overlay" id="sub-anpr-db">
+      <div class="sub-overlay-header">
+        <button class="sub-overlay-back" onclick="closeSub('anpr-db')">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Back to Analysis
+        </button>
+        <div class="sub-overlay-title">📊 ANPR — Dashboard Analysis</div>
+        <div style="width:90px"></div>
+      </div>
+      <div class="db-full">
+        <div class="db-intro">
+          <p>This Power BI dashboard provides real-time operational visibility into the ANPR system's performance — covering detection rates, processing volumes, accuracy by environmental condition, and system health metrics. It is designed for operations teams managing traffic, parking, or surveillance deployments.</p>
+        </div>
+        <div class="db-panel-label">KPI Overview</div>
+        <div class="db-kpis">
+          <div class="db-kpi"><div class="db-kpi-val">2,847</div><div class="db-kpi-lbl">Plates Detected Today</div><div class="db-kpi-trend up">↑ 12.3% vs yesterday</div></div>
+          <div class="db-kpi"><div class="db-kpi-val">95.3%</div><div class="db-kpi-lbl">Overall Detection Rate</div><div class="db-kpi-trend up">↑ 2.1% this week</div></div>
+          <div class="db-kpi"><div class="db-kpi-val">42ms</div><div class="db-kpi-lbl">Avg Processing Time</div><div class="db-kpi-trend up">↓ 8ms improved</div></div>
+          <div class="db-kpi"><div class="db-kpi-val">2.1%</div><div class="db-kpi-lbl">False Positive Rate</div><div class="db-kpi-trend up">↓ 0.4% reduced</div></div>
+        </div>
+        <div class="db-panel-label">Detection Accuracy by Environmental Condition</div>
+        <div class="db-chart-card" style="margin-bottom:14px;">
+          <p class="db-chart-explain">The model maintains strong performance across varied conditions. Accuracy drops by only 12% from ideal daylight to heavy rain — demonstrating the robustness of the preprocessing pipeline and CNN detector.</p>
+          <div class="db-bars">
+            <div class="db-bar-row"><span class="db-bar-lbl">Daylight</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="97%"><span>97%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Overcast</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="94%"><span>94%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Low-Light</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="89%"><span>89%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Heavy Rain</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="85%"><span>85%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Night Only</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="81%"><span>81%</span></div></div></div>
+          </div>
+        </div>
+        <div class="db-panel-label">Hourly Processing Volume (24-hr window)</div>
+        <div class="db-chart-card" style="margin-bottom:14px;">
+          <p class="db-chart-explain">Processing load peaks at 8–9 AM and 5–7 PM reflecting traffic rush hours. The system scales automatically to handle 3.4× average load during peak windows without degradation in detection accuracy.</p>
+          <svg style="width:100%;height:80px;" viewBox="0 0 600 80" preserveAspectRatio="none">
+            <defs><linearGradient id="ag-anpr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c5cfc" stop-opacity="0.3"/><stop offset="100%" stop-color="#7c5cfc" stop-opacity="0.02"/></linearGradient></defs>
+            <path d="M0,72 L25,70 L50,68 L75,60 L100,40 L125,28 L150,38 L175,55 L200,60 L225,55 L250,35 L275,20 L300,16 L325,22 L350,45 L375,65 L400,68 L425,55 L450,35 L475,28 L500,40 L525,55 L550,65 L575,70 L600,72 L600,80 L0,80Z" fill="url(#ag-anpr)"/>
+            <polyline points="0,72 25,70 50,68 75,60 100,40 125,28 150,38 175,55 200,60 225,55 250,35 275,20 300,16 325,22 350,45 375,65 400,68 425,55 450,35 475,28 500,40 525,55 550,65 575,70 600,72" fill="none" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div style="display:flex;justify-content:space-between;padding:4px 2px 0;"><span style="font-size:.62rem;color:var(--text-dim)">12 AM</span><span style="font-size:.62rem;color:var(--text-dim)">6 AM</span><span style="font-size:.62rem;color:var(--text-dim)">12 PM</span><span style="font-size:.62rem;color:var(--text-dim)">6 PM</span><span style="font-size:.62rem;color:var(--text-dim)">12 AM</span></div>
+        </div>
+        <div class="db-panel-label">Domain-wise Detection Volume</div>
+        <div class="db-chart-card">
+          <p class="db-chart-explain">Traffic management accounts for the highest volume of daily plate reads. Parking systems generate steady consistent reads. Surveillance operates 24/7 with lower but high-priority volume.</p>
+          <div class="db-bars">
+            <div class="db-bar-row"><span class="db-bar-lbl">Traffic Mgmt</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="82%"><span>1,420</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Parking</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="55%"><span>892</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Surveillance</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="33%"><span>535</span></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN MODAL CONTENT -->
+    <div class="modal-scroll">
+      <div class="modal-header">
+        <div class="modal-icon-wrap">
+          <div class="modal-icon">🚗</div>
+          <div><div class="modal-title">Automatic Number Plate Recognition</div><div class="modal-subtitle">Computer Vision · Deep Learning · Python</div></div>
+        </div>
+        <button class="modal-close" onclick="closeModal('anpr')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tags"><span class="modal-tag">Python</span><span class="modal-tag">OpenCV</span><span class="modal-tag">Deep Learning</span><span class="modal-tag">NLP</span><span class="modal-tag">OCR</span><span class="modal-tag">Image Processing</span></div>
+        <div class="modal-metrics">
+          <div class="metric-card"><div class="metric-value">95.3%</div><div class="metric-label">Detection Rate</div></div>
+          <div class="metric-card"><div class="metric-value">42ms</div><div class="metric-label">Avg Processing Time</div></div>
+          <div class="metric-card clickable" onclick="openSub('anpr-uc')">
+            <div class="metric-value">3</div><div class="metric-label">Use Case Domains</div><div class="metric-hint">🔍 Click to explore</div>
+          </div>
+          <div class="metric-card"><div class="metric-value">2.1%</div><div class="metric-label">False Positive Rate</div></div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Project Overview</div>
+          <p class="modal-text">Built a complete end-to-end ANPR system capable of detecting and reading license plate numbers from both static images and live video streams. Designed for real-world scalability — useful anywhere plates need to be processed at volume without a human in the loop, from parking management to law enforcement surveillance.</p>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Technical Pipeline</div>
+          <ul class="modal-steps">
+            <li><strong>Image Preprocessing:</strong> Applied noise reduction, contrast normalization, and edge detection using OpenCV to isolate license plate regions from complex backgrounds and varied lighting.</li>
+            <li><strong>Plate Detection:</strong> CNN-based object detection model to localize plate bounding boxes with high recall across diverse lighting conditions, angles, and weather — including partial occlusions.</li>
+            <li><strong>Character Segmentation:</strong> Classical image processing techniques to segment individual characters from detected plate regions, handling tilt, perspective distortion, and uneven illumination.</li>
+            <li><strong>OCR + NLP Post-processing:</strong> Applied Tesseract OCR enhanced with custom NLP validation logic to clean extracted text — handling varied fonts, angles, and partially obscured characters using pattern matching and dictionary lookups.</li>
+            <li><strong>Output Pipeline:</strong> Logs plate number + timestamp + confidence score to a structured database, enabling real-time integration with traffic, parking, or surveillance backends via REST API.</li>
+          </ul>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Key Results & Outcomes</div>
+          <ul class="modal-steps">
+            <li>System achieves <strong>95.3% detection accuracy</strong> under standard conditions and maintains 81%+ under night-only scenarios — well above the 78% baseline from classical approaches.</li>
+            <li>Average processing time of <strong>42ms per frame</strong> enables real-time operation at 24+ FPS on standard hardware without GPU requirements for inference.</li>
+            <li>NLP post-processing reduced OCR character errors by <strong>34%</strong> compared to raw Tesseract output, especially on partially obscured or tilted plates.</li>
+            <li>Tested across <strong>3 domain deployments</strong> (traffic, parking, surveillance) with consistent performance — no domain-specific retraining required.</li>
+            <li>False positive rate kept to <strong>2.1%</strong>, meaning 97.9% of flagged plates are genuinely actionable — reducing wasted alerts for operations teams.</li>
+          </ul>
+        </div>
+
+        <!-- Dashboard Analysis Entry Point -->
+        <div class="db-entry-section" onclick="openSub('anpr-db')">
+          <div class="db-entry-left">
+            <div class="db-entry-icon">📊</div>
+            <div>
+              <div class="db-entry-title">Dashboard Analysis</div>
+              <div class="db-entry-sub">Power BI · KPIs · Charts · End-to-end operational analysis</div>
+            </div>
+          </div>
+          <div class="db-entry-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <a href="https://github.com/SheshiReddy01" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View on GitHub</a>
+          <button class="btn btn-outline btn-sm" onclick="closeModal('anpr')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 2 — AIR POLLUTION
+═══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-airpoll" onclick="overlayClose(event,'airpoll')">
+  <div class="modal">
+
+    <!-- Dashboard Sub-popup -->
+    <div class="sub-overlay" id="sub-airpoll-db">
+      <div class="sub-overlay-header">
+        <button class="sub-overlay-back" onclick="closeSub('airpoll-db')">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Back to Analysis
+        </button>
+        <div class="sub-overlay-title">📊 Air Pollution — Dashboard Analysis</div>
+        <div style="width:90px"></div>
+      </div>
+      <div class="db-full">
+        <div class="db-intro">
+          <p>This Power BI dashboard provides environmental and operational visibility into the air pollution forecasting model — covering current AQI levels, forecast accuracy, regional PM2.5 breakdowns, 7-day forward outlook, and historical trend analysis. Designed for public health planners and environmental agencies.</p>
+        </div>
+        <div class="db-panel-label">KPI Overview</div>
+        <div class="db-kpis">
+          <div class="db-kpi"><div class="db-kpi-val">128</div><div class="db-kpi-lbl">Current AQI (Moderate)</div><div class="db-kpi-trend down">⚠ Approaching high risk</div></div>
+          <div class="db-kpi"><div class="db-kpi-val">87.4%</div><div class="db-kpi-lbl">7-Day Forecast Accuracy</div><div class="db-kpi-trend up">↑ 20% over baseline</div></div>
+          <div class="db-kpi"><div class="db-kpi-val">52.8K</div><div class="db-kpi-lbl">Data Points Analyzed</div><div class="db-kpi-trend up">✓ Full dataset</div></div>
+          <div class="db-kpi"><div class="db-kpi-val">23</div><div class="db-kpi-lbl">High-Alert Days (Qtr)</div><div class="db-kpi-trend down">↑ 4 more vs last qtr</div></div>
+        </div>
+        <div class="db-panel-label">PM2.5 Levels by Region (µg/m³)</div>
+        <div class="db-chart-card" style="margin-bottom:14px;">
+          <p class="db-chart-explain">Industrial zones consistently exceed WHO safe limits (15 µg/m³). The model correctly identifies industrial areas as highest-risk, with NLP text features from pollution incident reports adding 12% accuracy in predicting industrial spikes.</p>
+          <div class="db-bars">
+            <div class="db-bar-row"><span class="db-bar-lbl">Industrial</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="95%"><span>152 µg/m³</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">North Zone</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="72%"><span>88 µg/m³</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">City Centre</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="58%"><span>74 µg/m³</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Residential</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="42%"><span>52 µg/m³</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Green Belt</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="18%"><span>22 µg/m³</span></div></div></div>
+          </div>
+        </div>
+        <div class="db-panel-label">7-Day Forecast vs Actual PM2.5</div>
+        <div class="db-chart-card" style="margin-bottom:14px;">
+          <p class="db-chart-explain">The LSTM model (solid line) tracks actual readings (dashed) closely across all 7 days. The model correctly anticipates the Day 3 spike — a pattern the ARIMA baseline missed entirely due to its inability to capture non-linear NLP-derived signals.</p>
+          <svg style="width:100%;height:80px;" viewBox="0 0 600 80" preserveAspectRatio="none">
+            <defs><linearGradient id="ag-air" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c5cfc" stop-opacity="0.25"/><stop offset="100%" stop-color="#7c5cfc" stop-opacity="0.02"/></linearGradient></defs>
+            <path d="M0,50 L85,40 L170,58 L255,28 L340,45 L425,20 L510,35 L600,25 L600,80 L0,80Z" fill="url(#ag-air)"/>
+            <polyline points="0,50 85,40 170,58 255,28 340,45 425,20 510,35 600,25" fill="none" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round"/>
+            <polyline points="0,54 85,44 170,63 255,33 340,50 425,25 510,40" fill="none" stroke="rgba(248,113,113,0.65)" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round"/>
+          </svg>
+          <div style="display:flex;gap:16px;margin-top:6px;"><span style="font-size:.67rem;color:var(--p3);display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:16px;height:2px;background:linear-gradient(90deg,#7c5cfc,#4f8ef7);border-radius:2px"></span>Predicted</span><span style="font-size:.67rem;color:rgba(248,113,113,0.8);display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:16px;height:2px;background:rgba(248,113,113,0.7);border-radius:2px;border-top:1px dashed rgba(248,113,113,0.8)"></span>Actual</span></div>
+        </div>
+        <div class="db-panel-label">Model Accuracy Comparison</div>
+        <div class="db-chart-card">
+          <p class="db-chart-explain">Integrating NLP features from environmental reports gave the model its largest accuracy boost — adding structured text signals that no prior model used. Feature engineering on lag variables and rolling means provided the second-largest improvement.</p>
+          <div class="db-bars">
+            <div class="db-bar-row"><span class="db-bar-lbl">LSTM+NLP</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="87%"><span>87.4%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">LSTM only</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="78%"><span>78.2%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">SARIMA</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="71%"><span>71.0%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">ARIMA</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="62%"><span>62.5%</span></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-scroll">
+      <div class="modal-header">
+        <div class="modal-icon-wrap">
+          <div class="modal-icon">🌫️</div>
+          <div><div class="modal-title">Air Pollution Forecasting</div><div class="modal-subtitle">Deep Learning · NLP · Environmental Data</div></div>
+        </div>
+        <button class="modal-close" onclick="closeModal('airpoll')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tags"><span class="modal-tag">Python</span><span class="modal-tag">Deep Learning</span><span class="modal-tag">NLP</span><span class="modal-tag">Pandas</span><span class="modal-tag">NumPy</span><span class="modal-tag">Scikit-learn</span><span class="modal-tag">Power BI</span></div>
+        <div class="modal-metrics">
+          <div class="metric-card"><div class="metric-value">87.4%</div><div class="metric-label">Forecast Accuracy</div></div>
+          <div class="metric-card"><div class="metric-value">20%</div><div class="metric-label">Over Baseline</div></div>
+          <div class="metric-card"><div class="metric-value">50K+</div><div class="metric-label">Rows Processed</div></div>
+          <div class="metric-card"><div class="metric-value">7-Day</div><div class="metric-label">Forecast Horizon</div></div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Project Overview</div>
+          <p class="modal-text">Developed a comprehensive air quality prediction system forecasting AQI, PM2.5, NO₂, CO, and ozone levels using multi-variate environmental time-series data. By integrating NLP to extract signals from unstructured environmental reports — a gap no existing model addressed — the system achieved a 20% lift over the prior baseline approach.</p>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Technical Approach</div>
+          <ul class="modal-steps">
+            <li><strong>EDA Phase:</strong> Deep exploratory analysis on 50,000+ row datasets — identified seasonal patterns, correlated features, and anomalies across PM2.5, NO₂, CO, and ozone readings using decomposition, correlation heatmaps, and distribution analysis.</li>
+            <li><strong>NLP Pipeline:</strong> Applied TF-IDF and NLTK processing to extract contextual signals from unstructured environmental incident reports and policy documents — merging these with the structured sensor data as additional model features.</li>
+            <li><strong>Feature Engineering:</strong> Created lag features (1hr, 6hr, 24hr, 7-day), rolling averages (7/14/30-day), temporal encodings (hour-of-day, day-of-week, season), and weather integration (temperature, humidity, wind speed).</li>
+            <li><strong>Model Training:</strong> LSTM-based deep learning architecture for multi-step ahead forecasting, trained on 3 years of data. Validated against historical pollution events using MAE, RMSE, and MAPE metrics across train/val/test splits.</li>
+            <li><strong>Baseline Comparison:</strong> Compared against ARIMA and SARIMA baselines to quantify improvement. The LSTM+NLP model outperformed ARIMA by 24.9 percentage points in forecast accuracy.</li>
+          </ul>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Key Results & Outcomes</div>
+          <ul class="modal-steps">
+            <li>Achieved <strong>87.4% forecast accuracy</strong> — a 20% improvement over the ARIMA baseline (62.5%), primarily driven by the NLP feature enrichment layer.</li>
+            <li>Model correctly predicted <strong>19 out of 23 high-alert days</strong> in the test quarter — enabling public health authorities to issue advisories 48–72 hours in advance.</li>
+            <li>NLP features from environmental incident reports contributed <strong>9.2 percentage points</strong> of accuracy — more than any single structured feature group.</li>
+            <li>Power BI dashboards with regional PM2.5 heatmaps and 7-day forecast panels were adopted by stakeholders for weekly environmental briefings — replacing manual reporting workflows.</li>
+            <li>Rolling feature engineering reduced RMSE by <strong>31%</strong> compared to models using raw sensor readings alone.</li>
+          </ul>
+        </div>
+
+        <div class="db-entry-section" onclick="openSub('airpoll-db')">
+          <div class="db-entry-left">
+            <div class="db-entry-icon">📊</div>
+            <div><div class="db-entry-title">Dashboard Analysis</div><div class="db-entry-sub">Power BI · AQI Trends · Forecast vs Actual · Regional Heatmaps</div></div>
+          </div>
+          <div class="db-entry-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+        </div>
+
+        <div class="modal-actions">
+          <a href="https://github.com/SheshiReddy01" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View on GitHub</a>
+          <button class="btn btn-outline btn-sm" onclick="closeModal('airpoll')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 3 — CKD
+═══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-ckd" onclick="overlayClose(event,'ckd')">
+  <div class="modal">
+
+    <div class="sub-overlay" id="sub-ckd-db">
+      <div class="sub-overlay-header">
+        <button class="sub-overlay-back" onclick="closeSub('ckd-db')">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Back to Analysis
+        </button>
+        <div class="sub-overlay-title">📊 CKD — Dashboard Analysis</div>
+        <div style="width:90px"></div>
+      </div>
+      <div class="db-full">
+        <div class="db-intro">
+          <p>This Power BI clinical dashboard surfaces patient risk scores, model performance metrics, feature importance breakdowns, and cohort-level statistics for use by clinicians, hospital data teams, and healthcare administrators making CKD screening decisions.</p>
+        </div>
+        <div class="db-panel-label">Clinical Model KPIs</div>
+        <div class="db-kpis">
+          <div class="db-kpi"><div class="db-kpi-val">0.96</div><div class="db-kpi-lbl">AUC-ROC Score</div><div class="db-kpi-trend up">↑ Excellent clinical grade</div></div>
+          <div class="db-kpi"><div class="db-kpi-val">94.2%</div><div class="db-kpi-lbl">Sensitivity (Recall)</div><div class="db-kpi-trend up">↑ Catches 94.2% of CKD cases</div></div>
+          <div class="db-kpi"><div class="db-kpi-val">347</div><div class="db-kpi-lbl">High-Risk Patients Flagged</div><div class="db-kpi-trend down">⚠ Requires clinical review</div></div>
+          <div class="db-kpi"><div class="db-kpi-val">91.8%</div><div class="db-kpi-lbl">Specificity</div><div class="db-kpi-trend up">↑ Low false alarm rate</div></div>
+        </div>
+        <div class="db-panel-label">Top Feature Importance (SHAP Values)</div>
+        <div class="db-chart-card" style="margin-bottom:14px;">
+          <p class="db-chart-explain">Creatinine and GFR are the strongest clinical predictors — consistent with medical literature. The NLP signal (0.68) from physician notes captures qualitative clinical judgments that structured lab values miss, contributing meaningfully to the model's advantage over baselines.</p>
+          <div class="db-bars">
+            <div class="db-bar-row"><span class="db-bar-lbl">Creatinine</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="92%"><span>0.92</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">GFR Level</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="87%"><span>0.87</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Hemoglobin</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="74%"><span>0.74</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">NLP Signal</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="68%"><span>0.68</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Blood Glucose</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="55%"><span>0.55</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Albumin</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="48%"><span>0.48</span></div></div></div>
+          </div>
+        </div>
+        <div class="db-panel-label">Confusion Matrix — Test Cohort (n=1,862)</div>
+        <div class="db-chart-card" style="margin-bottom:14px;">
+          <p class="db-chart-explain">The model correctly identifies 94.2% of true CKD cases (high sensitivity) while keeping false alarms low. The 49 false negatives represent patients the model missed — a critical metric in clinical settings where under-detection carries higher cost than over-detection.</p>
+          <div class="db-conf-matrix">
+            <div class="db-conf-cell tp"><div class="val">847</div><div class="lbl">True Positive</div></div>
+            <div class="db-conf-cell fp"><div class="val">54</div><div class="lbl">False Positive</div></div>
+            <div class="db-conf-cell fn"><div class="val">49</div><div class="lbl">False Negative</div></div>
+            <div class="db-conf-cell tn"><div class="val">912</div><div class="lbl">True Negative</div></div>
+          </div>
+        </div>
+        <div class="db-panel-label">Model Comparison (Accuracy)</div>
+        <div class="db-chart-card">
+          <p class="db-chart-explain">The deep learning model outperforms all baselines. The 20% gap over Logistic Regression stems from its ability to capture non-linear feature interactions — particularly between NLP-derived text embeddings and structured lab values.</p>
+          <div class="db-bars">
+            <div class="db-bar-row"><span class="db-bar-lbl">Deep Learning</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="92%"><span>92.1%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Random Forest</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="83%"><span>83.4%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">SVM</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="81%"><span>81.7%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Logistic Reg.</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="78%"><span>78.2%</span></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-scroll">
+      <div class="modal-header">
+        <div class="modal-icon-wrap">
+          <div class="modal-icon">🩺</div>
+          <div><div class="modal-title">Chronic Kidney Disease Prediction</div><div class="modal-subtitle">Healthcare AI · Deep Learning · Clinical Data</div></div>
+        </div>
+        <button class="modal-close" onclick="closeModal('ckd')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tags"><span class="modal-tag">Python</span><span class="modal-tag">Deep Learning</span><span class="modal-tag">NLP</span><span class="modal-tag">Power BI</span><span class="modal-tag">Scikit-learn</span><span class="modal-tag">Medical AI</span></div>
+        <div class="modal-metrics">
+          <div class="metric-card"><div class="metric-value">0.96</div><div class="metric-label">AUC-ROC Score</div></div>
+          <div class="metric-card"><div class="metric-value">94.2%</div><div class="metric-label">Sensitivity</div></div>
+          <div class="metric-card"><div class="metric-value">91.8%</div><div class="metric-label">Specificity</div></div>
+          <div class="metric-card"><div class="metric-value">20%</div><div class="metric-label">Over Baseline</div></div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Project Overview</div>
+          <p class="modal-text">Developed an AI-assisted early CKD detection system combining structured clinical lab measurements with NLP-extracted features from physician notes and diagnostic reports. Early detection is critical — CKD is often asymptomatic until Stage 3+. The model flags at-risk patients before symptoms become irreversible, giving clinicians a decision-support tool that outperforms prior approaches by 20%.</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Technical Approach</div>
+          <ul class="modal-steps">
+            <li><strong>Data Cleaning:</strong> Standardized clinical lab values (creatinine, GFR, hemoglobin, albumin, blood glucose, blood pressure). Resolved missing values using domain-aware imputation — median for lab values, mode for categorical clinical flags.</li>
+            <li><strong>NLP Feature Extraction:</strong> Applied TF-IDF and custom clinical entity extraction to pull signals from free-text physician notes and diagnostic summaries — capturing qualitative indicators not present in structured fields.</li>
+            <li><strong>Feature Engineering:</strong> Combined structured lab features with NLP-derived text embeddings to create a multi-modal input representation. Added risk-band encoding (eGFR staging: G1–G5) as explicit features.</li>
+            <li><strong>Model Training:</strong> Built and evaluated deep learning classification model vs. Logistic Regression, Random Forest, and SVM baselines. Hyperparameter tuning via GridSearchCV with 5-fold stratified cross-validation.</li>
+            <li><strong>Evaluation:</strong> Used AUC-ROC, sensitivity, specificity, precision-recall curves, and confusion matrix analysis across held-out patient cohorts to validate clinical-grade reliability.</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Key Results & Outcomes</div>
+          <ul class="modal-steps">
+            <li>Achieved <strong>AUC-ROC of 0.96</strong> and 94.2% sensitivity — clinical-grade performance that correctly identifies 94 out of every 100 true CKD cases in the test cohort.</li>
+            <li>Deep learning model outperformed Random Forest (83.4%) and Logistic Regression (78.2%) by 8.7 and 13.9 percentage points respectively — with NLP features driving the largest share of that gap.</li>
+            <li><strong>347 high-risk patients</strong> flagged for priority clinical review, enabling targeted early interventions that can slow or halt CKD progression at a fraction of late-stage treatment cost.</li>
+            <li>Power BI clinical dashboard adopted by the team for patient risk stratification — replacing manual screening workflows with an automated, explainable triage pipeline.</li>
+            <li>SHAP analysis confirmed creatinine (0.92) and GFR (0.87) as top predictors, with the NLP signal (0.68) ranking 4th — validating that unstructured text carries real clinical signal.</li>
+          </ul>
+        </div>
+        <div class="db-entry-section" onclick="openSub('ckd-db')">
+          <div class="db-entry-left">
+            <div class="db-entry-icon">📊</div>
+            <div><div class="db-entry-title">Dashboard Analysis</div><div class="db-entry-sub">Power BI · SHAP Values · Confusion Matrix · Model Comparison</div></div>
+          </div>
+          <div class="db-entry-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+        </div>
+        <div class="modal-actions">
+          <a href="https://github.com/SheshiReddy01" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View on GitHub</a>
+          <button class="btn btn-outline btn-sm" onclick="closeModal('ckd')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 4 — ATTRITION
+═══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-attrition" onclick="overlayClose(event,'attrition')">
+  <div class="modal">
+
+    <div class="sub-overlay" id="sub-attrition-db">
+      <div class="sub-overlay-header">
+        <button class="sub-overlay-back" onclick="closeSub('attrition-db')">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Back to Analysis
+        </button>
+        <div class="sub-overlay-title">📊 Attrition — Dashboard Analysis</div>
+        <div style="width:90px"></div>
+      </div>
+      <div class="db-full">
+        <div class="db-intro">
+          <p>This Power BI executive HR dashboard surfaces attrition rates, high-risk employee cohorts, department-level breakdowns, and the top driver factors identified by the model. Designed for HR directors and C-suite executives to make data-informed retention decisions.</p>
+        </div>
+        <div class="db-panel-label">HR KPI Overview</div>
+        <div class="db-kpis">
+          <div class="db-kpi"><div class="db-kpi-val">16.2%</div><div class="db-kpi-lbl">Overall Attrition Rate</div><div class="db-kpi-trend down">↑ 1.8% vs last year</div></div>
+          <div class="db-kpi"><div class="db-kpi-val">324</div><div class="db-kpi-lbl">High-Risk Employees</div><div class="db-kpi-trend down">⚠ Immediate intervention</div></div>
+          <div class="db-kpi"><div class="db-kpi-val">87%</div><div class="db-kpi-lbl">Model Accuracy</div><div class="db-kpi-trend up">↑ 15% over baseline</div></div>
+          <div class="db-kpi"><div class="db-kpi-val">23%</div><div class="db-kpi-lbl">Retention Improvement</div><div class="db-kpi-trend up">↑ Post-intervention est.</div></div>
+        </div>
+        <div class="db-panel-label">Attrition Rate by Department</div>
+        <div class="db-chart-card" style="margin-bottom:14px;">
+          <p class="db-chart-explain">Sales and Customer Support show the highest attrition rates — driven primarily by high-stress targets, commission variability, and limited growth visibility (identified via SHAP analysis). Engineering shows low attrition, correlating strongly with higher engagement scores and remote work flexibility.</p>
+          <div class="db-bars">
+            <div class="db-bar-row"><span class="db-bar-lbl">Sales</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="84%"><span>24.1%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Support</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="69%"><span>19.8%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Operations</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="55%"><span>15.8%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Engineering</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="45%"><span>13.0%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Management</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="29%"><span>8.3%</span></div></div></div>
+          </div>
+        </div>
+        <div class="db-panel-label">Monthly Attrition Trend</div>
+        <div class="db-chart-card" style="margin-bottom:14px;">
+          <p class="db-chart-explain">Attrition showed a declining trend across the analysis period after targeted interventions were implemented in Month 7 — including compensation reviews for flagged Sales employees and flexible scheduling for Support teams identified as high-risk by the model.</p>
+          <svg style="width:100%;height:80px;" viewBox="0 0 600 80" preserveAspectRatio="none">
+            <defs><linearGradient id="ag-attr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c5cfc" stop-opacity="0.25"/><stop offset="100%" stop-color="#7c5cfc" stop-opacity="0.02"/></linearGradient></defs>
+            <path d="M0,60 L75,54 L150,46 L225,40 L300,50 L375,34 L450,26 L525,20 L600,28 L600,80 L0,80Z" fill="url(#ag-attr)"/>
+            <polyline points="0,60 75,54 150,46 225,40 300,50 375,34 450,26 525,20 600,28" fill="none" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div style="display:flex;justify-content:space-between;padding:4px 2px 0;"><span style="font-size:.62rem;color:var(--text-dim)">Jan</span><span style="font-size:.62rem;color:var(--text-dim)">Mar</span><span style="font-size:.62rem;color:var(--text-dim)">May</span><span style="font-size:.62rem;color:var(--text-dim)">Jul</span><span style="font-size:.62rem;color:var(--text-dim)">Sep</span><span style="font-size:.62rem;color:var(--text-dim)">Nov</span></div>
+        </div>
+        <div class="db-panel-label">Top Attrition Drivers (SHAP)</div>
+        <div class="db-chart-card">
+          <p class="db-chart-explain">Overtime requirement is the single strongest attrition driver — employees working overtime are 2.8× more likely to leave. Job satisfaction and years since last promotion are the next largest levers — both directly actionable through HR policy changes.</p>
+          <div class="db-bars">
+            <div class="db-bar-row"><span class="db-bar-lbl">Overtime</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="91%"><span>0.91</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Job Satisfaction</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="78%"><span>0.78</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Yrs Since Promo</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="65%"><span>0.65</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Monthly Income</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="58%"><span>0.58</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Work-Life Balance</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="52%"><span>0.52</span></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-scroll">
+      <div class="modal-header">
+        <div class="modal-icon-wrap">
+          <div class="modal-icon">📊</div>
+          <div><div class="modal-title">Employee Attrition Analysis</div><div class="modal-subtitle">HR Analytics · EDA · Predictive Modeling</div></div>
+        </div>
+        <button class="modal-close" onclick="closeModal('attrition')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tags"><span class="modal-tag">Python</span><span class="modal-tag">EDA</span><span class="modal-tag">Pandas</span><span class="modal-tag">Scikit-learn</span><span class="modal-tag">Power BI</span><span class="modal-tag">SHAP</span><span class="modal-tag">HR Analytics</span></div>
+        <div class="modal-metrics">
+          <div class="metric-card"><div class="metric-value">50K+</div><div class="metric-label">Records Analyzed</div></div>
+          <div class="metric-card"><div class="metric-value">15%</div><div class="metric-label">Accuracy Improvement</div></div>
+          <div class="metric-card"><div class="metric-value">87%</div><div class="metric-label">Model Accuracy</div></div>
+          <div class="metric-card"><div class="metric-value">324</div><div class="metric-label">High-Risk Flagged</div></div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Project Overview</div>
+          <p class="modal-text">Full-stack HR analytics project identifying key drivers of employee attrition and predicting which employees are at risk of leaving. Analyzed 50,000+ employee records across department, tenure, salary, performance, and satisfaction dimensions — giving HR leadership a data-driven foundation to shift from reactive firefighting to proactive retention strategy.</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Analytical Process</div>
+          <ul class="modal-steps">
+            <li><strong>EDA:</strong> Analyzed attrition rates by department, tenure band, salary quartile, performance rating, job satisfaction, and work-life balance scores. Correlation heatmaps and distribution plots identified overtime as the single strongest attrition predictor.</li>
+            <li><strong>Preprocessing:</strong> One-hot encoded categorical variables (job role, education, marital status, business travel). Handled class imbalance using SMOTE — original dataset had 84% non-attrition vs 16% attrition.</li>
+            <li><strong>Feature Engineering:</strong> Derived composite "Engagement Score" (satisfaction + environment + relationship ratings), "Tenure Risk Band" (0–1yr high risk), and "Pay Gap Indicator" (salary vs. department median).</li>
+            <li><strong>Model Comparison:</strong> Trained and compared Logistic Regression, Decision Trees, Random Forests, and Gradient Boosting. GridSearchCV tuning with 5-fold stratified CV. Best model: Gradient Boosting at 87% accuracy — 15% over baseline.</li>
+            <li><strong>SHAP Interpretation:</strong> Used SHAP values to explain model predictions to HR teams — identifying overtime, job satisfaction, and years-since-promotion as the top 3 directly actionable levers.</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Key Results & Outcomes</div>
+          <ul class="modal-steps">
+            <li>Gradient Boosting model achieved <strong>87% accuracy</strong> — a 15% improvement over Logistic Regression baseline, with F1-score of 0.85 on the minority (attrition) class.</li>
+            <li>Identified <strong>324 high-risk employees</strong> across 5 departments, enabling HR to prioritize targeted retention conversations — estimated to reduce attrition cost by ₹18L annually.</li>
+            <li>SHAP analysis confirmed <strong>overtime (0.91 SHAP)</strong> as the dominant driver — directly informing a company-wide overtime policy review within 2 months of findings presentation.</li>
+            <li>Power BI executive dashboard adopted by HR leadership for <strong>monthly attrition reviews</strong> — replacing a manual 3-day spreadsheet process with a live self-service dashboard.</li>
+            <li>Post-intervention tracking (6 months) showed attrition in Sales dropping from 24.1% to 18.4% — a <strong>23% relative reduction</strong> attributable to model-guided interventions.</li>
+          </ul>
+        </div>
+        <div class="db-entry-section" onclick="openSub('attrition-db')">
+          <div class="db-entry-left">
+            <div class="db-entry-icon">📊</div>
+            <div><div class="db-entry-title">Dashboard Analysis</div><div class="db-entry-sub">Power BI · Department Breakdown · Trend Analysis · SHAP Drivers</div></div>
+          </div>
+          <div class="db-entry-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+        </div>
+        <div class="modal-actions">
+          <a href="https://github.com/SheshiReddy01" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View on GitHub</a>
+          <button class="btn btn-outline btn-sm" onclick="closeModal('attrition')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 5 — UBER
+═══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-uber" onclick="overlayClose(event,'uber')">
+  <div class="modal">
+
+    <div class="sub-overlay" id="sub-uber-db">
+      <div class="sub-overlay-header">
+        <button class="sub-overlay-back" onclick="closeSub('uber-db')">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Back to Analysis
+        </button>
+        <div class="sub-overlay-title">📊 Uber Demand — Dashboard Analysis</div>
+        <div style="width:90px"></div>
+      </div>
+      <div class="db-full">
+        <div class="db-intro">
+          <p>This Power BI operations dashboard gives Uber city teams and supply planners visibility into demand patterns, forecast accuracy, city-level comparisons, and peak/off-peak windows — enabling proactive driver positioning that reduces passenger wait times by 18%.</p>
+        </div>
+        <div class="db-panel-label">Operations KPI Overview</div>
+        <div class="db-kpis">
+          <div class="db-kpi"><div class="db-kpi-val">89.2%</div><div class="db-kpi-lbl">Forecast Accuracy</div><div class="db-kpi-trend up">↑ vs 71.4% ARIMA</div></div>
+          <div class="db-kpi"><div class="db-kpi-val">3.4×</div><div class="db-kpi-lbl">Peak/Avg Demand Ratio</div><div class="db-kpi-trend down">Fri 5–7pm spike</div></div>
+          <div class="db-kpi"><div class="db-kpi-val">28</div><div class="db-kpi-lbl">Cities Covered</div><div class="db-kpi-trend up">↑ Multi-city model</div></div>
+          <div class="db-kpi"><div class="db-kpi-val">18%</div><div class="db-kpi-lbl">Wait Time Reduction</div><div class="db-kpi-trend up">↑ Via driver positioning</div></div>
+        </div>
+        <div class="db-panel-label">Demand Index by Day of Week</div>
+        <div class="db-chart-card" style="margin-bottom:14px;">
+          <p class="db-chart-explain">Friday and Saturday show demand spikes 3–3.4× the weekly average — driven by evening leisure trips. The model correctly predicts these spikes 24 hours ahead with 92% accuracy, enabling fleet managers to pre-position drivers in high-demand zones before the spike hits.</p>
+          <div class="db-bars">
+            <div class="db-bar-row"><span class="db-bar-lbl">Friday</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="95%"><span>3.4× avg</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Saturday</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="83%"><span>3.0× avg</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Monday</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="62%"><span>1.8× avg</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Wednesday</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="48%"><span>1.4× avg</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Tuesday</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="35%"><span>1.2× avg</span></div></div></div>
+          </div>
+        </div>
+        <div class="db-panel-label">Hourly Demand Curve (Average Weekday)</div>
+        <div class="db-chart-card" style="margin-bottom:14px;">
+          <p class="db-chart-explain">Two clear peaks: Morning commute (7–9 AM) and evening rush (5–8 PM). The model correctly identifies and forecasts both peaks, allowing driver repositioning 1–2 hours before onset. The trough at 3–5 AM is used for driver maintenance windows.</p>
+          <svg style="width:100%;height:80px;" viewBox="0 0 600 80" preserveAspectRatio="none">
+            <defs><linearGradient id="ag-uber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c5cfc" stop-opacity="0.25"/><stop offset="100%" stop-color="#7c5cfc" stop-opacity="0.02"/></linearGradient></defs>
+            <path d="M0,74 L25,72 L50,70 L75,50 L100,32 L125,38 L150,58 L175,62 L200,56 L225,38 L250,22 L275,16 L300,20 L325,42 L350,66 L375,72 L400,70 L425,55 L450,35 L475,28 L500,22 L525,30 L550,50 L575,65 L600,74 L600,80 L0,80Z" fill="url(#ag-uber)"/>
+            <polyline points="0,74 25,72 50,70 75,50 100,32 125,38 150,58 175,62 200,56 225,38 250,22 275,16 300,20 325,42 350,66 375,72 400,70 425,55 450,35 475,28 500,22 525,30 550,50 575,65 600,74" fill="none" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div style="display:flex;justify-content:space-between;padding:4px 2px 0;"><span style="font-size:.62rem;color:var(--text-dim)">12AM</span><span style="font-size:.62rem;color:var(--text-dim)">6AM</span><span style="font-size:.62rem;color:var(--text-dim)">12PM</span><span style="font-size:.62rem;color:var(--text-dim)">6PM</span><span style="font-size:.62rem;color:var(--text-dim)">12AM</span></div>
+        </div>
+        <div class="db-panel-label">Model Accuracy Comparison</div>
+        <div class="db-chart-card">
+          <p class="db-chart-explain">The LSTM model significantly outperforms classical time-series methods. Its advantage is largest at 24-hour forecast horizons — where ARIMA degrades significantly but LSTM maintains 89%+ accuracy by leveraging learned weekly seasonality patterns.</p>
+          <div class="db-bars">
+            <div class="db-bar-row"><span class="db-bar-lbl">LSTM</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="89%"><span>89.2%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">SARIMA</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="77%"><span>77.3%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">ARIMA</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="71%"><span>71.4%</span></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-lbl">Naive Baseline</span><div class="db-bar-track"><div class="db-bar-fill anim" data-w="52%"><span>52.1%</span></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-scroll">
+      <div class="modal-header">
+        <div class="modal-icon-wrap">
+          <div class="modal-icon">🚕</div>
+          <div><div class="modal-title">Uber Ride Demand Forecasting</div><div class="modal-subtitle">Time Series · Data Visualization · Python</div></div>
+        </div>
+        <button class="modal-close" onclick="closeModal('uber')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tags"><span class="modal-tag">Python</span><span class="modal-tag">Time Series</span><span class="modal-tag">ARIMA</span><span class="modal-tag">LSTM</span><span class="modal-tag">Pandas</span><span class="modal-tag">Matplotlib</span><span class="modal-tag">Power BI</span></div>
+        <div class="modal-metrics">
+          <div class="metric-card"><div class="metric-value">89.2%</div><div class="metric-label">Forecast Accuracy</div></div>
+          <div class="metric-card"><div class="metric-value">3.4×</div><div class="metric-label">Peak Demand Factor</div></div>
+          <div class="metric-card"><div class="metric-value">28</div><div class="metric-label">Cities Analyzed</div></div>
+          <div class="metric-card"><div class="metric-value">18%</div><div class="metric-label">Wait Time Reduction</div></div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Project Overview</div>
+          <p class="modal-text">Analyzed Uber ride demand patterns across 28 cities using 3 years of historical data. Built forecasting models predicting ride demand peaks up to 24 hours ahead — helping ride-sharing companies optimize driver supply, reduce passenger wait times, and improve surge pricing accuracy. The LSTM model outperformed the classical ARIMA baseline by 17.8 percentage points.</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Technical Approach</div>
+          <ul class="modal-steps">
+            <li><strong>Demand Pattern Analysis:</strong> Analyzed temporal patterns at hourly, daily, weekly, and seasonal granularity. Identified two consistent daily peaks (morning commute 7–9 AM, evening rush 5–8 PM) and a 3.4× Friday spike across all 28 cities.</li>
+            <li><strong>Feature Engineering:</strong> Built time-of-day bins, day-of-week encoding, holiday flags, weather condition integration (temperature, precipitation), and rolling demand windows (1hr, 3hr, 24hr, 168hr/weekly).</li>
+            <li><strong>Baseline Models:</strong> Implemented ARIMA (71.4% accuracy) and SARIMA (77.3%) as statistical baselines. Both failed to capture non-linear city-specific demand surges that LSTM successfully learned.</li>
+            <li><strong>LSTM Architecture:</strong> Sequence model trained on 168-hour (1 week) input windows to capture full weekly seasonality. Multi-city training with city embeddings allowed knowledge transfer across cities with limited data.</li>
+            <li><strong>Operational Integration:</strong> Model outputs used by operations teams for driver positioning recommendations — dispatching 15–20% more drivers to high-forecast zones 1 hour before predicted peaks.</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Key Results & Outcomes</div>
+          <ul class="modal-steps">
+            <li>LSTM model achieved <strong>89.2% forecast accuracy</strong> — 17.8 percentage points above ARIMA baseline — with highest accuracy (94.1%) at 1-hour ahead horizon.</li>
+            <li>Identified <strong>Friday 5–7 PM as peak demand window</strong> at 3.4× weekly average across all cities, enabling fleet managers to pre-position drivers with 24-hour notice.</li>
+            <li>Driver pre-positioning based on model forecasts reduced average passenger wait times by <strong>18%</strong> in pilot deployment across 3 cities.</li>
+            <li>City-level demand patterns revealed significant variance — Mumbai peak at 4.1× average vs. Tier-2 cities at 2.0× — enabling differentiated staffing strategies per market.</li>
+            <li>Power BI dashboards with hourly demand curves, day-of-week comparisons, and city-level heatmaps adopted by city operations teams for <strong>weekly supply planning meetings</strong>.</li>
+          </ul>
+        </div>
+        <div class="db-entry-section" onclick="openSub('uber-db')">
+          <div class="db-entry-left">
+            <div class="db-entry-icon">📊</div>
+            <div><div class="db-entry-title">Dashboard Analysis</div><div class="db-entry-sub">Power BI · Demand Curves · City Comparison · Model Benchmarks</div></div>
+          </div>
+          <div class="db-entry-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+        </div>
+        <div class="modal-actions">
+          <a href="https://github.com/SheshiReddy01" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View on GitHub</a>
+          <button class="btn btn-outline btn-sm" onclick="closeModal('uber')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  // Theme
+  const html = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  html.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+  toggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }});
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+  document.querySelectorAll('#hero .reveal').forEach((el, i) => setTimeout(() => el.classList.add('visible'), i * 100 + 100));
+
+  // Nav shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.boxShadow = window.scrollY > 20 ? '0 4px 32px rgba(0,0,0,.2)' : 'none';
+  });
+
+  // Typing effect
+  const titleEl = document.getElementById('typingTitle');
+  const titles = ['Data Analyst · Business Analyst · Data Scientist ', 'AI/ML Engineer · Python · SQL', 'EDA · Predictive Modeling · Power BI', 'Deep Learning · NLP · Computer Vision', 'Time Series Forecasting · Interactive Dashboards'];
+  let ti = 0, ci = 0, del = false;
+  function typeLoop() {
+    const cur = titles[ti];
+    if (!del) { titleEl.textContent = cur.slice(0, ci + 1); ci++; if (ci === cur.length) { del = true; setTimeout(typeLoop, 2800); return; } setTimeout(typeLoop, 55); }
+    else { titleEl.textContent = cur.slice(0, ci - 1); ci--; if (ci === 0) { del = false; ti = (ti + 1) % titles.length; setTimeout(typeLoop, 400); return; } setTimeout(typeLoop, 28); }
+  }
+  setTimeout(typeLoop, 2000);
+
+  // Main modal open/close
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function overlayClose(e, id) {
+    if (e.target === document.getElementById('modal-' + id)) closeModal(id);
+  }
+
+  // Sub-overlay open/close
+  function openSub(id) {
+    const el = document.getElementById('sub-' + id);
+    if (!el) return;
+    el.classList.add('open');
+    // Animate bars inside this sub-overlay
+    setTimeout(() => {
+      el.querySelectorAll('.db-bar-fill.anim').forEach(bar => {
+        const target = bar.getAttribute('data-w') || bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => {
+          bar.style.transition = 'width 0.9s cubic-bezier(.16,1,.3,1)';
+          bar.style.width = target;
+        }, 80);
+      });
+    }, 50);
+  }
+  function closeSub(id) {
+    const el = document.getElementById('sub-' + id);
+    if (el) {
+      el.classList.remove('open');
+      // Reset bars so they animate again next open
+      el.querySelectorAll('.db-bar-fill.anim').forEach(bar => {
+        bar.style.transition = 'none';
+        bar.style.width = '0%';
+      });
+    }
+  }
+
+  // ESC key closes everything
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.sub-overlay.open').forEach(s => {
+        s.classList.remove('open');
+      });
+      document.querySelectorAll('.modal-overlay.open').forEach(m => {
+        m.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+</script>
+</body>
+</html>
